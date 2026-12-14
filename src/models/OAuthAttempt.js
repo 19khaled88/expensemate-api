@@ -1,7 +1,7 @@
 import mongoose, { mongo } from 'mongoose'
 
 
-const schema = new mongoose.Schema({
+const OAuthAttemptSchema = new mongoose.Schema({
     state:{
         type:String,
         required:true,
@@ -23,4 +23,5 @@ const schema = new mongoose.Schema({
     }
 });
 
-module.exports = mongo.model('OAuthAttempt',schema)
+module.exports =
+mongoose.models.OAuthAttempt || mongoose.model('OAuthAttempt',OAuthAttemptSchema)
