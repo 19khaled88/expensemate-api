@@ -1,4 +1,4 @@
-import mongoose, { mongo } from 'mongoose'
+import mongoose from 'mongoose'
 
 
 const OAuthAttemptSchema = new mongoose.Schema({
@@ -23,5 +23,5 @@ const OAuthAttemptSchema = new mongoose.Schema({
     }
 });
 
-module.exports =
-mongoose.models.OAuthAttempt || mongoose.model('OAuthAttempt',OAuthAttemptSchema)
+export default mongoose.models.OAuthAttempt || 
+    mongoose.model('OAuthAttempt',OAuthAttemptSchema)

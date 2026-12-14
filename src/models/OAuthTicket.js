@@ -1,6 +1,6 @@
-import mongoose, { mongo } from 'mongoose'
+import mongoose from 'mongoose'
 
-const schema = new mongoose.Schema({
+const OAuthTicketSchema = new mongoose.Schema({
     ticketHash:{
         type:String,
         required:true,
@@ -18,4 +18,5 @@ const schema = new mongoose.Schema({
     }
 });
 
-module.exports = mongoose.model('OAuthTicket',schema)
+export default mongoose.models.OAuthTicket || 
+    mongoose.model('OAuthTicket',OAuthTicketSchema)
