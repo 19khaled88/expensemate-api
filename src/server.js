@@ -7,7 +7,7 @@ import cors from 'cors';
 import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
 
-import authRoutes from './routes/auth.js';
+import {router as authRoutes} from './routes/auth.js';
 
 const app = express();
 
