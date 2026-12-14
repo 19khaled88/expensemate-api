@@ -4,9 +4,9 @@ import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import {z} from 'zod';
 
-import User from '../models/User';
-import OAuthAttempt  from '../models/OAuthAttempt';
-import OAuthTicket from '../models/OAuthTicket';
+import User from '../models/User.js';
+import OAuthAttempt  from '../models/OAuthAttempt.js';
+import OAuthTicket from '../models/OAuthTicket.js';
 
 const router = express.Router();
 
