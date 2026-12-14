@@ -23,4 +23,4 @@ const schema = new mongoose.Schema({
     }
 });
 
-module.exports = mongo.module('OAuthAttempt',schema)
+module.exports = mongo.model('OAuthAttempt',schema)
