@@ -36,8 +36,8 @@ app.get("/health", (req, res) => {
 const requiredVariables = [
   "MONGODB_URI",
   "JWT_SECRET",
-  "API_PUBLIC_URL",
-  "MOBILE_REDIRECT_URI"
+  // "API_PUBLIC_URL",
+  // "MOBILE_REDIRECT_URI"
 ];
 
 for (const key of requiredVariables) {
