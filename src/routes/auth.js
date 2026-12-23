@@ -516,6 +516,11 @@ router.get("/:provider/callback", async (req, res) => {
       expiresAt: new Date(Date.now() + 60 * 1000)
     });
 
+
+    console.log("Redirecting to mobile application:", {
+      redirectUri: attempt.redirectUri,
+      hasTicket: true
+    });
     const redirect = new URL(attempt.redirectUri);
     redirect.searchParams.set("ticket", rawTicket);
 
