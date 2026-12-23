@@ -19,7 +19,7 @@ app.use(express.json({ limit: "20kb" }));
 app.get("/", (req, res) => {
   res.json({
     status: "ok",
-    service: "ExpenseMate API"
+    service: "ExpenseMate Root API"
   });
 });
 
