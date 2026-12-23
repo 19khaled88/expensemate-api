@@ -39,6 +39,11 @@ const providers = {
   }
 };
 
+console.log("Google OAuth:", {
+  clientId: Boolean(providers.google.clientId),
+  clientSecret: Boolean(providers.google.clientSecret)
+});
+
 function createJwt(user){
     return jwt.sign(
         { sub: user._id.toString()},
@@ -72,7 +77,7 @@ async function fetchJson(url, options ={}){
 
     if(!response.ok){
         throw new Error(
-            data.error_descriptoin || data.error || 'Provider request failed'
+            data.error_description || data.error || 'Provider request failed'
         );
     }
     return data;
@@ -279,6 +284,11 @@ async function exchangeCode(providerName, code, callbackUrl, attempt) {
     code,
     redirect_uri: callbackUrl
   };
+
+  // Google requires parameter.
+  if(providerName === 'google'){
+    body.grant_type = 'authorization_code';
+  }
 
   if (attempt.codeVerifier) {
     body.code_verifier = attempt.codeVerifier;

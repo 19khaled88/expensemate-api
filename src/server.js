@@ -10,6 +10,7 @@ import rateLimit from 'express-rate-limit';
 import authRoutes from "./routes/auth.js";
 
 const app = express();
+app.set('trust proxy', 1)
 
 app.use(helmet());
 app.use(cors());
@@ -38,8 +39,8 @@ app.use(
 const requiredVariables = [
   "MONGODB_URI",
   "JWT_SECRET",
-  // "API_PUBLIC_URL",
-  // "MOBILE_REDIRECT_URI"
+  "API_PUBLIC_URL",
+  "MOBILE_REDIRECT_URI"
 ];
 
 for (const key of requiredVariables) {
@@ -47,6 +48,13 @@ for (const key of requiredVariables) {
     throw new Error(`Missing environment variable: ${key}`);
   }
 }
+
+console.log("OAuth configuration:", {
+  googleClientId: Boolean(process.env.GOOGLE_CLIENT_ID),
+  googleClientSecret: Boolean(process.env.GOOGLE_CLIENT_SECRET),
+  apiPublicUrl: Boolean(process.env.API_PUBLIC_URL),
+  mobileRedirectUri: Boolean(process.env.MOBILE_REDIRECT_URI),
+});
 
 async function startServer() {
   try {
