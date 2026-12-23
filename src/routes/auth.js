@@ -468,6 +468,14 @@ router.get("/:provider/callback", async (req, res) => {
       expiresAt: { $gt: new Date() }
     });
 
+    console.log("OAuth callback received:", {
+      provider: providerName,
+      hasCode: Boolean(code),
+      hasState: Boolean(state),
+      hasError: Boolean(error),
+      attemptFound: Boolean(attempt)
+    });
+
     if (!attempt) {
       return res.status(400).send("Invalid or expired login attempt.");
     }
@@ -492,6 +500,7 @@ router.get("/:provider/callback", async (req, res) => {
       providerName,
       accessToken
     );
+    console.log("Google profile retrieved successfully",profile);
 
     const user = await findOrCreateUser(
       providerName,
@@ -499,6 +508,7 @@ router.get("/:provider/callback", async (req, res) => {
     );
 
     const rawTicket = crypto.randomBytes(32).toString("base64url");
+    console.log("OAuth ticket created successfully",rawTicket);
 
     await OAuthTicket.create({
       ticketHash: sha256(rawTicket),
